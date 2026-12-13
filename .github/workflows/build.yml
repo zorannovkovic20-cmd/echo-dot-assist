@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [donut, biscuit, radar, checkers, crown, cronos, athena, cupcake, cannoli, brownie, laser]
+        device: [donut, biscuit, radar, checkers, crown, cronos, athena, cupcake, cannoli, brownie, laser, ganache]
         include:
           # where Wi-Fi motion's kernel module is built from, for the cache; what is downloaded is pinned in device.mk or
           # the Makefile (make kernel-tools)
@@ -99,6 +99,9 @@ jobs:
             ksrc: linux-5.4.86
             kcc: arm-eabi-4.8
           - device: brownie
+            ksrc: linux-4.9.77
+            kcc: arm-eabi-4.8
+          - device: ganache
             ksrc: linux-4.9.77
             kcc: arm-eabi-4.8
           - device: laser
